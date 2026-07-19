@@ -1,19 +1,19 @@
 export const PHASES = [
   {
     id: 1,
-    title: "Phase 1: Modern JS Refresher & React 19 Foundations",
+    title: "Phase 1: Exhaustive Modern JS Masterclass (14 Days)",
     days: "Days 1 - 14",
     color: "#3b82f6",
-    badge: "JS & React Core",
-    description: "7-Day Intensive JS Refresher (ES6+, Closures, Async, Promises) followed by React 19 Component & State foundations."
+    badge: "JS Core Foundations",
+    description: "2-Week Intensive JS Masterclass: Scopes, Memory, Arrow Functions, Destructuring, Array Reducers, Event Loop, Promises, AbortController & Stale Closures."
   },
   {
     id: 2,
-    title: "Phase 2: React 19 Actions, Compiler & Concurrent UI",
+    title: "Phase 2: React 19 Core, Actions, Compiler & Concurrent UI",
     days: "Days 15 - 28",
     color: "#8b5cf6",
-    badge: "React 19 Advanced",
-    description: "Unlock React 19 Actions (`useActionState`, `useOptimistic`), `use()` hook, Suspense, and the auto-memoizing React Compiler."
+    badge: "React 19 Core & Advanced",
+    description: "JSX Engine, `useState`, direct `ref` props, `useEffect`, React 19 Actions (`useActionState`), `useOptimistic`, `use()`, and React Compiler."
   },
   {
     id: 3,
@@ -42,125 +42,385 @@ export const PHASES = [
 ];
 
 export const ROADMAP_DAYS = [
-  // PHASE 1 (DAYS 1-14)
+  // EXHAUSTIVE 14-DAY JS MASTERCLASS (DAYS 1-14)
   {
     day: 1,
     phase: 1,
-    title: "JS Refresher Day 1: Scope, Variables & Memory Model",
-    summary: "Understand var vs let vs const, block scope vs function scope, variable hoisting, and Primitive vs Reference types in JS memory.",
-    topics: ["let & const vs var", "Block Scope & Lexical Scope", "Hoisting & TDZ", "Primitives vs Reference Memory"],
-    keyConcept: "React state immutability relies directly on understanding Reference types. Mutating object properties in place breaks React re-renders!",
-    codeSnippet: `let a = 10;
-let b = a;
-b = 20; // a remains 10
+    title: "JS Masterclass Day 1: Scopes, Hoisting, TDZ & Memory Model",
+    summary: "Exhaustive deep dive into block scope vs function scope, variable hoisting mechanics, Temporal Dead Zone (TDZ), and Stack vs Heap memory allocation.",
+    topics: ["var vs let vs const", "Block Scope vs Lexical Scope", "Hoisting & TDZ", "Stack vs Heap Memory", "Referential Equality (=== vs Object.is)"],
+    keyConcept: "React state immutability relies directly on understanding Reference types. Mutating object properties in place breaks React re-renders because React checks object memory references!",
+    codeSnippet: `// 1. Primitive Copy (Stack) vs Reference Memory (Heap)
+let primitiveA = 10;
+let primitiveB = primitiveA; // Value 10 copied
+primitiveB = 20; // primitiveA remains 10!
 
-const userA = { name: "Alex" };
-const userB = userA; // Same memory pointer!
-userB.name = "Jordan"; // ⚠️ Mutates userA too!
+const refUserA = { id: 1, name: "Alex" };
+const refUserB = refUserA; // Points to identical Heap memory address!
+refUserB.name = "Jordan"; // ⚠️ Mutates refUserA too!
 
-// ✅ Immutable Copy:
-const updatedUser = { ...userA, name: "Jordan" };`,
-    practiceTask: "Demonstrate in code the difference between primitive assignment and object reference mutations.",
-    estimatedTime: "1.5 Hours"
+// 2. Referential Equality Checks (React Re-render Core)
+console.log(refUserA === refUserB); // true! (React skips render)
+
+// ✅ Correct Immutable Copy for React state:
+const updatedUser = { ...refUserA, name: "Jordan" };
+console.log(refUserA === updatedUser); // false! (React triggers re-render)`,
+    practiceTask: "Create 3 code examples demonstrating primitive copy, reference mutation trap, and immutable shallow copying.",
+    estimatedTime: "2 Hours"
   },
   {
     day: 2,
     phase: 1,
-    title: "JS Refresher Day 2: Functions, Arrow Functions & Callbacks",
-    summary: "Master function declarations, arrow functions, implicit returns, first-class functions, and higher-order callbacks.",
-    topics: ["Arrow function syntax & implicit return", "First-class functions concept", "Callback functions", "this binding differences"],
-    keyConcept: "React components are pure JavaScript functions! Understanding concise arrow functions and callbacks is essential for clean JSX event handlers.",
-    codeSnippet: `const addArrow = (a, b) => a + b;
+    title: "JS Masterclass Day 2: Functions, Execution Context & Pure Functions",
+    summary: "Master Function Declarations vs Expressions vs Arrow Functions, lexical `this` binding, implicit returns, first-class functions, and Pure Functions.",
+    topics: ["Function Declarations vs Expressions", "Arrow Function syntax & implicit return", "Lexical 'this' binding", "First-Class Functions & Callbacks", "Pure Functions & Determinism"],
+    keyConcept: "React components are pure JavaScript functions! A pure function given the same props must always return the exact same JSX without side effects.",
+    codeSnippet: `// 1. Traditional vs Arrow Function Implicit Return
+const add = (a, b) => a + b;
+const createUser = (id, name) => ({ id, name }); // Returning object literal requires ()
 
-const processUser = (name, formatter) => formatter(name);
-const greeting = processUser("Alex", name => \`Hello, \${name}!\`);`,
-    practiceTask: "Convert 5 traditional functions into one-liner arrow functions with implicit returns.",
-    estimatedTime: "1.5 Hours"
+// 2. Pure Function (Deterministic & Zero Side Effects)
+function calculateTotal(price, taxRate) {
+  return price + (price * taxRate); // Pure!
+}
+
+// ❌ Impure Function (Depends on or mutates external state)
+let globalTax = 0.08;
+function calculateImpureTotal(price) {
+  return price + (price * globalTax); // Impure! External dependency
+}`,
+    practiceTask: "Refactor 3 impure functions into pure functions that rely strictly on passed parameters.",
+    estimatedTime: "2 Hours"
   },
   {
     day: 3,
     phase: 1,
-    title: "JS Refresher Day 3: Destructuring, Rest/Spread & Modern Operators",
-    summary: "Master object/array destructuring, rest parameters, spread operator, optional chaining (`?.`), and nullish coalescing (`??`).",
-    topics: ["Object & Array Destructuring", "Spread (...) for Objects & Arrays", "Rest parameters", "Optional Chaining (`?.`) & Nullish Coalescing (`??`)"],
-    keyConcept: "React props and state hooks use destructuring extensively. Optional chaining prevents 'Cannot read property of undefined' crashes.",
-    codeSnippet: `const user = { profile: { name: "Sarah" }, preferences: null };
-const { profile: { name }, role = "Member" } = user;
-const theme = user?.preferences?.theme ?? "dark";
-const [firstItem, ...remainingItems] = [10, 20, 30, 40];`,
-    practiceTask: "Refactor nested object property access using optional chaining (`?.`) and nullish coalescing (`??`).",
-    estimatedTime: "1.5 Hours"
+    title: "JS Masterclass Day 3: Destructuring & Rest/Spread Masterclass",
+    summary: "Master nested object and array destructuring, variable renaming, default fallback values, and the Rest/Spread operators (`...`).",
+    topics: ["Nested Object Destructuring", "Array Destructuring", "Prop Renaming `key: newName`", "Default Values in Destructuring", "Rest Parameters (`...rest`) & Spread (`...spread`)"],
+    keyConcept: "React component props and hook return tuples (`[state, setState]`) use destructuring extensively for clean, readable code.",
+    codeSnippet: `const response = {
+  data: {
+    user: { id: 101, name: "Sarah", role: "admin" }
+  },
+  status: 200
+};
+
+// 1. Nested Destructuring with Renaming & Defaults
+const {
+  data: { user: { name: userName, status: userStatus = "active" } },
+  status
+} = response;
+
+// 2. Rest/Spread in Props Composition
+const baseProps = { variant: "primary", disabled: false };
+const buttonProps = { ...baseProps, onClick: () => console.log("Clicked!") };
+const { variant, ...remainingDOMProps } = buttonProps;`,
+    practiceTask: "Destructure a complex nested API response object in a single statement with default fallbacks.",
+    estimatedTime: "2 Hours"
   },
   {
     day: 4,
     phase: 1,
-    title: "JS Refresher Day 4: Array Methods (`map`, `filter`, `reduce`, `find`)",
-    summary: "Deep dive into non-mutating array transformation methods used constantly in React list rendering and state calculations.",
-    topics: ["Array.prototype.map()", "Array.prototype.filter()", "Array.prototype.reduce()", "Array.prototype.find()"],
-    keyConcept: "JSX lists are rendered using `.map()`. State filters are calculated using `.filter()`. Never use `.push()` or `.splice()` on React state!",
-    codeSnippet: `const products = [
-  { id: 1, name: "Laptop", price: 1200 },
-  { id: 2, name: "Mouse", price: 25 }
-];
+    title: "JS Masterclass Day 4: Modern Operators (`?.`, `??`, `&&`, `||`, `??=`)",
+    summary: "Master Optional Chaining (`?.`), Nullish Coalescing (`??`), Short-circuit evaluation (`&&`, `||`), and Logical Assignment operators.",
+    topics: ["Optional Chaining (`?.`)", "Nullish Coalescing (`??`) vs Logical OR (`||`)", "Short-circuit evaluation in JSX", "Logical Assignment (`??=`, `||=`)"],
+    keyConcept: "Use `??` instead of `||` when valid falsy values like `0`, `''`, or `false` should NOT trigger default fallbacks!",
+    codeSnippet: `const settings = { score: 0, title: "", theme: null };
 
-const affordable = products.filter(p => p.price < 500);
-const titles = products.map(p => \`\${p.name} ($ \${p.price})\`);
-const totalSum = products.reduce((acc, p) => acc + p.price, 0);`,
-    practiceTask: "Chain `filter`, `map`, and `reduce` together to filter products and compute total cost.",
+// ⚠️ Bug with ||: 0 and "" are treated as falsy!
+const userScoreFaulty = settings.score || 100; // Result: 100 ❌
+const userTitleFaulty = settings.title || "Untitled"; // Result: "Untitled" ❌
+
+// ✅ Correct with Nullish Coalescing (??): Checks ONLY for null or undefined!
+const userScoreCorrect = settings.score ?? 100; // Result: 0 ✅
+const userTitleCorrect = settings.title ?? "Untitled"; // Result: "" ✅
+const userTheme = settings.theme ?? "dark"; // Result: "dark" ✅
+
+// Optional Chaining with function & array call
+const firstTag = settings.tags?.[0];
+const searchResult = settings.search?.();`,
+    practiceTask: "Fix 3 conditional rendering bugs caused by using `||` instead of `??` with `0` and empty strings.",
     estimatedTime: "2 Hours"
   },
   {
     day: 5,
     phase: 1,
-    title: "JS Refresher Day 5: Object Utilities & Immutability Patterns",
-    summary: "Learn essential `Object` utility methods and master patterns for immutably updating deeply nested objects.",
-    topics: ["Object.keys(), Object.values(), Object.entries()", "Shallow copy vs Deep copy", "StructuredClone API"],
-    keyConcept: "Updating nested state in React requires copying every parent object level (`{ ...state, nested: { ...state.nested, key: val } }`).",
-    codeSnippet: `const settings = { theme: 'dark', notifications: { email: true } };
+    title: "JS Masterclass Day 5: Non-Mutating Array Transformations (`map`, `filter`, `find`)",
+    summary: "Master essential non-mutating array transformation methods used constantly in React list rendering and state updates.",
+    topics: ["Array.prototype.map()", "Array.prototype.filter()", "Array.prototype.find() & findIndex()", "Array.prototype.some() & every()"],
+    keyConcept: "React lists require `.map()`. State deletion requires `.filter()`. State updates require `.map()`. Never mutate arrays with `.splice()` or `.push()`!",
+    codeSnippet: `const todos = [
+  { id: 1, text: "Learn Modern JS", completed: true },
+  { id: 2, text: "Learn React 19", completed: false },
+  { id: 3, text: "Build SaaS App", completed: false }
+];
 
-const updatedSettings = {
-  ...settings,
-  notifications: {
-    ...settings.notifications,
-    email: false
-  }
-};`,
-    practiceTask: "Write a function that immutably updates a deeply nested user profile property.",
+// 1. Transforming (Map to JSX-like objects)
+const todoLabels = todos.map(t => \`\${t.text} (\${t.completed ? '✓' : '⏳'})\`);
+
+// 2. Filtering (Remove completed items immutably)
+const activeTodos = todos.filter(t => !t.completed);
+
+// 3. Toggle single item state immutably (Map pattern)
+const updatedTodos = todos.map(t => 
+  t.id === 2 ? { ...t, completed: true } : t
+);`,
+    practiceTask: "Implement array add, remove, and item toggle functions immutably using `filter` and `map`.",
     estimatedTime: "2 Hours"
   },
   {
     day: 6,
     phase: 1,
-    title: "JS Refresher Day 6: Asynchronous JS Engine, Event Loop & Promises",
-    summary: "Understand how non-blocking code executes via Event Loop, Microtask Queue vs Macrotask Queue, and Promises.",
-    topics: ["Single-threaded Call Stack", "Microtask Queue (Promises) vs Macrotask Queue (Timers)", "Promise.all() parallel execution"],
-    keyConcept: "Promise callbacks (microtasks) execute BEFORE setTimeout callbacks (macrotasks) even with 0ms delay!",
-    codeSnippet: `console.log("1: Sync");
-setTimeout(() => console.log("4: Timeout"), 0);
-Promise.resolve().then(() => console.log("3: Microtask"));
-console.log("2: Sync");
-// Output: 1 -> 2 -> 3 -> 4`,
-    practiceTask: "Predict and test the console output order of mixed synchronous, Promise, and setTimeout code.",
+    title: "JS Masterclass Day 6: Advanced Array Aggregation (`reduce`, `flat`, `toSorted`)",
+    summary: "Master complex data aggregations with `reduce()`, array flattening (`flat()`), and modern ES2023 non-mutating array helpers (`toSorted`, `toReversed`).",
+    topics: ["Array.prototype.reduce() accumulator pattern", "Grouping & indexing with reduce", "flat() & flatMap()", "ES2023 non-mutating sort (`toSorted()`)"],
+    keyConcept: "Use `reduce()` to aggregate shopping cart totals or transform flat arrays into grouped category objects.",
+    codeSnippet: `const cart = [
+  { id: 'a', name: 'Laptop', price: 1000, qty: 1, category: 'tech' },
+  { id: 'b', name: 'Mouse', price: 50, qty: 2, category: 'tech' },
+  { id: 'c', name: 'Desk', price: 300, qty: 1, category: 'office' }
+];
+
+// 1. Accumulate total cart price
+const totalCost = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+
+// 2. Group items by category into object map
+const groupedByCategory = cart.reduce((acc, item) => {
+  const cat = item.category;
+  if (!acc[cat]) acc[cat] = [];
+  acc[cat].push(item);
+  return acc;
+}, {});
+
+// 3. ES2023 Non-mutating Sort (Safe for React state!)
+const sortedByPrice = cart.toSorted((a, b) => b.price - a.price);`,
+    practiceTask: "Use `reduce()` to group a list of transactions by status ('pending', 'approved', 'rejected') and compute totals.",
     estimatedTime: "2 Hours"
   },
   {
     day: 7,
     phase: 1,
-    title: "JS Refresher Day 7: Fetch API, AbortControl & Closures",
-    summary: "Master async/await HTTP requests, handling status codes, AbortController request cancellation, and Closures (React Hook Core).",
-    topics: ["async/await & fetch()", "res.ok status validation", "AbortController signal", "Closures & Lexical Scope"],
-    keyConcept: "React's `useState` and `useEffect` rely on JavaScript Closures to retain state references across component re-renders.",
-    codeSnippet: `async function fetchPosts(signal) {
-  const res = await fetch('/api/posts', { signal });
-  if (!res.ok) throw new Error("HTTP error");
-  return await res.json();
-}`,
-    practiceTask: "Create an async function with an AbortController signal that cancels pending requests when aborted.",
+    title: "JS Masterclass Day 7: Object Utilities & Deep Immutability Patterns",
+    summary: "Master `Object` utility methods, dynamic key accessor patterns, shallow copying, and deep cloning with `structuredClone()`.",
+    topics: ["Object.keys(), Object.values(), Object.entries()", "Object.fromEntries()", "Shallow vs Deep Copy", "structuredClone() API", "Object.freeze()"],
+    keyConcept: "Updating deeply nested React state requires spreading objects at every level of nesting to preserve immutability.",
+    codeSnippet: `const appConfig = {
+  theme: "dark",
+  user: {
+    profile: { name: "Alex", email: "alex@example.com" },
+    permissions: ["read", "write"]
+  }
+};
+
+// 1. Immutable Nested Update (Manual spread at every level)
+const updatedConfig = {
+  ...appConfig,
+  user: {
+    ...appConfig.user,
+    profile: {
+      ...appConfig.user.profile,
+      name: "Alexander" // Updated deep property!
+    }
+  }
+};
+
+// 2. Native Deep Copy using structuredClone API
+const deepCopy = structuredClone(appConfig);
+deepCopy.user.profile.name = "Alexander";`,
+    practiceTask: "Write a utility function that immutably updates a deeply nested object property dynamically by key path.",
     estimatedTime: "2 Hours"
   },
   {
     day: 8,
     phase: 1,
+    title: "JS Masterclass Day 8: Engine Architecture, Call Stack & Event Loop",
+    summary: "Understand single-threaded JavaScript execution, the Call Stack, Web APIs, Microtask Queue (Promises) vs Macrotask Queue (Timers), and the Event Loop.",
+    topics: ["Call Stack & Memory Stack", "Web APIs environment", "Microtask Queue (Promises) vs Macrotask Queue (setTimeout)", "Event Loop execution cycle"],
+    keyConcept: "Microtasks (Promise callbacks) execute immediately after the current task finishes, BEFORE any macrotask (setTimeout/setInterval) can run!",
+    codeSnippet: `console.log("1: Synchronous Task");
+
+setTimeout(() => {
+  console.log("4: Macrotask (setTimeout 0ms)");
+}, 0);
+
+Promise.resolve().then(() => {
+  console.log("3: Microtask 1 (Promise.then)");
+}).then(() => {
+  console.log("3b: Microtask 2 (Chained Promise)");
+});
+
+console.log("2: Synchronous Task");
+
+// Execution Order: 1 -> 2 -> 3 -> 3b -> 4`,
+    practiceTask: "Create a code experiment testing execution order across `Promise.resolve()`, `setTimeout()`, and `queueMicrotask()`.",
+    estimatedTime: "2 Hours"
+  },
+  {
+    day: 9,
+    phase: 1,
+    title: "JS Masterclass Day 9: Promises Masterclass & Parallel Combinators",
+    summary: "Master Promise creation, state transitions (Pending/Fulfilled/Rejected), error handling, and running tasks in parallel with `Promise.all` & `Promise.allSettled`.",
+    topics: ["new Promise((resolve, reject) => {})", ".then(), .catch(), .finally()", "Promise.all() vs Promise.allSettled()", "Promise.race() & Promise.any()"],
+    keyConcept: "Use `Promise.all()` to execute independent async API calls concurrently instead of sequentially awaiting them one by one.",
+    codeSnippet: `// Sequential (Slow): 2s + 2s = 4s total
+// Parallel (Fast): max(2s, 2s) = 2s total!
+async function loadAppData() {
+  try {
+    const [usersRes, productsRes] = await Promise.all([
+      fetch('/api/users'),
+      fetch('/api/products')
+    ]);
+    const users = await usersRes.json();
+    const products = await productsRes.json();
+    return { users, products };
+  } catch (err) {
+    console.error("Failed to load initial app data:", err);
+  }
+}`,
+    practiceTask: "Write a helper using `Promise.allSettled` to fetch 4 mock APIs where some fail without throwing a top-level error.",
+    estimatedTime: "2 Hours"
+  },
+  {
+    day: 10,
+    phase: 1,
+    title: "JS Masterclass Day 10: Async/Await Architecture & Fetch API Validation",
+    summary: "Write clean async code with `async/await`, handle HTTP status codes, process response bodies, and handle errors robustly with `try/catch/finally`.",
+    topics: ["async/await keyword mechanics", "HTTP status code validation (`res.ok`)", "JSON body parsing", "Error handling best practices"],
+    keyConcept: "Always check `res.ok` after `fetch()`. The `fetch` API does NOT reject on 404 or 500 status codes; it only rejects on network failure!",
+    codeSnippet: `async function fetchUserData(userId) {
+  try {
+    const res = await fetch(\`https://api.example.com/users/\${userId}\`);
+    
+    // ⚠️ Mandatory check! Fetch does NOT throw on 404/500!
+    if (!res.ok) {
+      throw new Error(\`HTTP Error \${res.status}: \${res.statusText}\`);
+    }
+
+    const data = await res.json();
+    return { success: true, data };
+  } catch (error) {
+    console.error("Fetch failed:", error.message);
+    return { success: false, error: error.message };
+  }
+}`,
+    practiceTask: "Write a reusable typed fetch wrapper that validates `res.ok` and parses JSON automatically with error handling.",
+    estimatedTime: "2 Hours"
+  },
+  {
+    day: 11,
+    phase: 1,
+    title: "JS Masterclass Day 11: Request Cancellation with `AbortController`",
+    summary: "Master canceling pending HTTP requests using `AbortController` and `AbortSignal` to prevent async race conditions in user interfaces.",
+    topics: ["AbortController & AbortSignal", "Canceling stale HTTP requests", "Preventing race conditions", "Handling AbortError"],
+    keyConcept: "When a user types quickly in a search bar, previous uncompleted search requests must be canceled using `AbortController` so stale responses don't overwrite fresh results!",
+    codeSnippet: `let activeController = null;
+
+async function searchProducts(query) {
+  // Cancel previous pending request if user typed again!
+  if (activeController) {
+    activeController.abort();
+  }
+
+  activeController = new AbortController();
+
+  try {
+    const res = await fetch(\`/api/search?q=\${query}\`, {
+      signal: activeController.signal
+    });
+    const data = await res.json();
+    console.log("Search Results:", data);
+  } catch (err) {
+    if (err.name === 'AbortError') {
+      console.log("Previous request canceled successfully.");
+    } else {
+      console.error("Search failed:", err);
+    }
+  }
+}`,
+    practiceTask: "Build an auto-completing search input in vanilla JS that cancels previous pending requests on every keystroke.",
+    estimatedTime: "2 Hours"
+  },
+  {
+    day: 12,
+    phase: 1,
+    title: "JS Masterclass Day 12: Closures, Lexical Scope & Stale Closures (The #1 React Trap!)",
+    summary: "Exhaustive deep dive into Closures, Scope Chains, and how Stale Closures occur in event handlers, timers, and React `useEffect` / `useCallback` hooks.",
+    topics: ["Lexical Scope & Scope Chain", "Closure mechanics", "Stale Closure memory trap", "Fixing stale closures"],
+    keyConcept: "A closure captures variables from its outer lexical environment at creation time. If a closure isn't recreated when those variables update, it reads stale values!",
+    codeSnippet: `// Stale Closure Trap Example:
+function createStaleTimer() {
+  let count = 0;
+
+  setInterval(() => {
+    // ⚠️ Stale Closure! If count updates externally, 
+    // this closure locked the initial reference of count (0)!
+    console.log("Count inside timer:", count);
+  }, 1000);
+
+  return () => { count++; };
+}
+
+// ✅ Fix: Use getter functions or functional updates to read fresh value!
+function createFreshCounter() {
+  let count = 0;
+  return {
+    increment: () => ++count,
+    getFreshCount: () => count // Always reads live count!
+  };
+}`,
+    practiceTask: "Demonstrate a stale closure in a timer callback and implement 2 distinct patterns to fix it.",
+    estimatedTime: "2.5 Hours"
+  },
+  {
+    day: 13,
+    phase: 1,
+    title: "JS Masterclass Day 13: DOM Events, Propagation & Event Delegation",
+    summary: "Understand native DOM event propagation (Capturing -> Target -> Bubbling), event listeners, `preventDefault()`, `stopPropagation()`, and Event Delegation.",
+    topics: ["Event Listener lifecycle", "Capturing vs Bubbling phases", "e.target vs e.currentTarget", "Event Delegation pattern", "FormData API"],
+    keyConcept: "React uses Event Delegation at the root container level for synthetic event performance. Understanding DOM event bubbling explains how React handles events.",
+    codeSnippet: `// Event Delegation: Attaching 1 event listener to parent container
+const tableBody = document.querySelector('#data-table-body');
+
+tableBody.addEventListener('click', (event) => {
+  // Identify exact child target that triggered the event!
+  const target = event.target;
+  
+  if (target.matches('.btn-delete')) {
+    const rowId = target.dataset.id;
+    console.log("Delete row ID:", rowId);
+  } else if (target.matches('.btn-edit')) {
+    console.log("Edit row");
+  }
+});`,
+    practiceTask: "Build a dynamic table with add/delete row buttons handled by a single parent event delegation listener.",
+    estimatedTime: "2 Hours"
+  },
+  {
+    day: 14,
+    phase: 1,
+    title: "JS Masterclass Day 14: ES Collections (`Set`, `Map`) & JS Utility Library Milestone",
+    summary: "Master modern ES collections (`Set` for unique items, `Map` for key-value pairs) and build a complete functional JavaScript utility library.",
+    topics: ["Set collection (add, delete, has, size)", "Map collection vs Object", "Building a functional utility library", "Phase 1 Milestone project"],
+    keyConcept: "`Set` is perfect for managing selection states, tag filtering, and deduplication in React applications.",
+    codeSnippet: `// Set for deduplication & selection tracking
+const tags = new Set(['react', 'javascript']);
+tags.add('react'); // Duplicates ignored!
+console.log(tags.has('javascript')); // true (O(1) lookup speed!)
+
+// Map for non-string key indexing
+const userMap = new Map();
+const userKey = { id: 101 };
+userMap.set(userKey, { name: "Alex", role: "Developer" });
+console.log(userMap.get(userKey));`,
+    practiceTask: "Build and test a reusable JS functional utility module (`arrayHelpers.js`, `objectHelpers.js`, `asyncHelpers.js`).",
+    estimatedTime: "3 Hours"
+  },
+
+  // REACT 19 CORE & ADVANCED (DAYS 15-28)
+  {
+    day: 15,
+    phase: 2,
     title: "React 19 Component Anatomy & JSX Engine",
     summary: "Transition into React 19! Understand how JSX compiles down to JavaScript function calls and how components construct Virtual DOM trees.",
     topics: ["JSX Expressions", "Fragment syntax (<>...</>)", "Children prop pattern", "Component tree rendering"],
@@ -178,8 +438,8 @@ console.log("2: Sync");
     estimatedTime: "2 Hours"
   },
   {
-    day: 9,
-    phase: 1,
+    day: 16,
+    phase: 2,
     title: "Conditional & List Rendering with `key` Mechanics",
     summary: "Learn how React tracks dynamic list items using keys and conditionally renders components efficiently.",
     topics: ["Ternary & Short-circuit (&&) rendering", "Array.prototype.map in JSX", "The role of `key` prop in reconciliation"],
@@ -202,8 +462,8 @@ console.log("2: Sync");
     estimatedTime: "2 Hours"
   },
   {
-    day: 10,
-    phase: 1,
+    day: 17,
+    phase: 2,
     title: "React State Core (`useState` & State Batching)",
     summary: "Deep dive into `useState`, functional state updates, state batching behavior in React 19, and initial state lazy evaluation.",
     topics: ["useState hook syntax", "Updater functions `setCount(prev => prev + 1)`", "Automatic Batching in React 19"],
@@ -223,8 +483,8 @@ console.log("2: Sync");
     estimatedTime: "2 Hours"
   },
   {
-    day: 11,
-    phase: 1,
+    day: 18,
+    phase: 2,
     title: "Form Input Handling (Controlled vs Uncontrolled)",
     summary: "Learn how to manage form state in React using controlled inputs vs uncontrolled inputs with refs.",
     topics: ["Controlled inputs (`value` + `onChange`)", "Uncontrolled inputs (`defaultValue` + `ref`)", "Multi-input form handler pattern"],
@@ -248,8 +508,8 @@ console.log("2: Sync");
     estimatedTime: "2 Hours"
   },
   {
-    day: 12,
-    phase: 1,
+    day: 19,
+    phase: 2,
     title: "React 19 Ref Breakthrough (`ref` as a Prop)",
     summary: "Understand the React 19 enhancement where `ref` is now passed directly as a standard prop, making `forwardRef` obsolete!",
     topics: ["useRef for persistent mutable values", "DOM node references", "React 19 direct `ref` prop feature"],
@@ -271,8 +531,8 @@ function Parent() {
     estimatedTime: "2 Hours"
   },
   {
-    day: 13,
-    phase: 1,
+    day: 20,
+    phase: 2,
     title: "React Lifecycle & `useEffect` Demystified",
     summary: "Master `useEffect` for synchronizing with external systems, understanding dependency arrays, and cleanup functions.",
     topics: ["Mount, Update, Unmount lifecycle mental model", "Dependency array rules", "Cleanup function execution"],
@@ -291,24 +551,7 @@ function Parent() {
     estimatedTime: "2 Hours"
   },
   {
-    day: 14,
-    phase: 1,
-    title: "Phase 1 Milestone: JS Utility Library & React Task Dashboard",
-    summary: "Consolidate everything learned in Phase 1 by combining native JS array/object utilities with a typed React Task Dashboard.",
-    topics: ["JS Refresher consolidation", "React state architecture", "Custom hooks", "Context provider integration"],
-    keyConcept: "Combining solid JS fundamentals with React 19 state, props, refs, custom hooks, and context into a clean app.",
-    codeSnippet: `// Phase 1 Project Architecture Blueprint
-// src/
-// ├── utils/arrayHelpers.js
-// ├── context/TaskContext.jsx
-// └── App.jsx`,
-    practiceTask: "Complete and test your Phase 1 Milestone Task Dashboard project!",
-    estimatedTime: "3 Hours"
-  },
-
-  // PHASE 2 (DAYS 15-28)
-  {
-    day: 15,
+    day: 21,
     phase: 2,
     title: "React 19 Actions API (`useActionState`)",
     summary: "Learn how React 19 introduces native form action handlers with `useActionState` to automate async pending states and error returns.",
@@ -340,7 +583,7 @@ function ProfileForm() {
     estimatedTime: "2 Hours"
   },
   {
-    day: 16,
+    day: 22,
     phase: 2,
     title: "React 19 `useFormStatus` & Action Sub-components",
     summary: "Discover how child form components read the parent form's pending state without prop drilling using `useFormStatus`.",
@@ -361,7 +604,7 @@ function SubmitButton() {
     estimatedTime: "1.5 Hours"
   },
   {
-    day: 17,
+    day: 23,
     phase: 2,
     title: "React 19 Optimistic Updates with `useOptimistic`!",
     summary: "Provide instant UI feedback to users while async server actions execute in the background using `useOptimistic`.",
@@ -386,7 +629,7 @@ function LikeButton({ likes, onLikeAction }) {
     estimatedTime: "2 Hours"
   },
   {
-    day: 18,
+    day: 24,
     phase: 2,
     title: "React 19 `use()` Hook & Promise Suspense",
     summary: "Master the revolutionary `use()` hook that allows reading Promises and Context conditionally inside render loops with `<Suspense>`.",
@@ -410,7 +653,7 @@ export function Page({ userPromise }) {
     estimatedTime: "2.5 Hours"
   },
   {
-    day: 19,
+    day: 25,
     phase: 2,
     title: "React Concurrent UI (`useTransition` & `useDeferredValue`)",
     summary: "Keep your user interfaces responsive during heavy computations by marking state updates as non-blocking transitions.",
@@ -441,27 +684,7 @@ export function Page({ userPromise }) {
     estimatedTime: "2 Hours"
   },
   {
-    day: 20,
-    phase: 2,
-    title: "React 19 Document Metadata & Asset Loading",
-    summary: "Learn how React 19 allows direct rendering of `<title>`, `<meta>`, and `<link>` tags inside components with automatic hoisting.",
-    topics: ["Native SEO title & meta rendering", "Resource hints (<link rel='preconnect'>)", "Automatic hoisting"],
-    keyConcept: "No more React Helmet needed! In React 19, rendering `<title>` or `<meta>` in any component automatically hoists it to `<head>`.",
-    codeSnippet: `function BlogPost({ post }) {
-  return (
-    <article>
-      <title>{post.title} | Tech Blog</title>
-      <meta name="description" content={post.excerpt} />
-      <h1>{post.title}</h1>
-      <p>{post.content}</p>
-    </article>
-  );
-}`,
-    practiceTask: "Create dynamic page header tags in a client app using React 19 native metadata tags.",
-    estimatedTime: "1.5 Hours"
-  },
-  {
-    day: 21,
+    day: 26,
     phase: 2,
     title: "React Compiler (Forget) & Auto-Memoization Architecture",
     summary: "Understand how the official React Compiler automatically memoizes components, props, and hooks, eliminating manual `useMemo` / `useCallback` boilerplate.",
@@ -475,43 +698,12 @@ export function Page({ userPromise }) {
     estimatedTime: "2 Hours"
   },
   {
-    day: 22,
+    day: 27,
     phase: 2,
-    title: "Advanced Component Patterns: Compound Components",
-    summary: "Master the Compound Component pattern (like `<Select>`, `<Tabs>`, `<Accordion>`) where sub-components share implicit state.",
-    topics: ["Implicit state sharing via Context", "Flexible component ergonomics", "Accessibility (ARIA) basics"],
+    title: "Advanced Component Patterns: Compound Components & Slots",
+    summary: "Master Compound Components (`<Tabs>`, `<Accordion>`) and Polymorphic components accepting an `as` prop.",
+    topics: ["Compound Components pattern", "Implicit state sharing via Context", "Polymorphic `as` prop"],
     keyConcept: "Compound components provide an expressive, declarative JSX API for consumers while encapsulating internal state.",
-    codeSnippet: `const AccordionContext = createContext(null);
-
-export function Accordion({ children }) {
-  const [openId, setOpenId] = useState(null);
-  return (
-    <AccordionContext.Provider value={{ openId, setOpenId }}>
-      <div className="accordion">{children}</div>
-    </AccordionContext.Provider>
-  );
-}
-
-Accordion.Item = function Item({ id, title, children }) {
-  const { openId, setOpenId } = useContext(AccordionContext);
-  const isOpen = openId === id;
-  return (
-    <div>
-      <button onClick={() => setOpenId(isOpen ? null : id)}>{title}</button>
-      {isOpen && <div className="content">{children}</div>}
-    </div>
-  );
-};`,
-    practiceTask: "Build a compound `<Tabs>` component (`<Tabs>`, `<Tabs.List>`, `<Tabs.Tab>`, `<Tabs.Panel>`).",
-    estimatedTime: "2.5 Hours"
-  },
-  {
-    day: 23,
-    phase: 2,
-    title: "Polymorphic Components & Slot Patterns",
-    summary: "Learn how to construct highly flexible UI components that accept an `as` prop (e.g. rendering `<Button as='a' href='...'>`).",
-    topics: ["The `as` prop pattern", "TypeScript polymorphic props", "Slot Pattern for layout composition"],
-    keyConcept: "Polymorphic components adapt their rendered DOM tag or component wrapper while maintaining consistent styling and props.",
     codeSnippet: `function Text({ as: Component = 'p', className, children, ...props }) {
   return (
     <Component className={\`text-base \${className || ''}\`} {...props}>
@@ -519,89 +711,8 @@ Accordion.Item = function Item({ id, title, children }) {
     </Component>
   );
 }`,
-    practiceTask: "Build a polymorphic `<Button>` and `<Typography>` component with TypeScript prop typing.",
-    estimatedTime: "2 Hours"
-  },
-  {
-    day: 24,
-    phase: 2,
-    title: "Modern Styling: Tailwind CSS v4 & Vanilla CSS Architecture",
-    summary: "Master modern styling in 2026: CSS variables, CSS nesting, container queries, and Tailwind CSS v4 features.",
-    topics: ["Tailwind CSS v4 engine", "CSS Variables & Design Tokens", "Container queries (`@container`)"],
-    keyConcept: "Design tokens defined via CSS Custom Properties (`--color-primary`) create dark mode and theme adaptability effortlessly.",
-    codeSnippet: `:root {
-  --bg-primary: #0f172a;
-  --accent-glow: rgba(59, 130, 246, 0.5);
-}
-
-.glass-card {
-  background: rgba(30, 41, 59, 0.7);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}`,
-    practiceTask: "Design a responsive Glassmorphism UI card component using CSS Custom Properties.",
-    estimatedTime: "2 Hours"
-  },
-  {
-    day: 25,
-    phase: 2,
-    title: "Animation & Micro-interactions in React",
-    summary: "Add fluid micro-interactions and transitions to React applications using CSS animations and Motion (Framer Motion).",
-    topics: ["CSS Transitions & Keyframes", "AnimatePresence pattern for unmounting", "Spring animations"],
-    keyConcept: "Micro-animations give users immediate tactile feedback and significantly elevate the perceived quality of your application.",
-    codeSnippet: `@keyframes slideIn {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.animate-enter {
-  animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}`,
-    practiceTask: "Add smooth entry/exit transitions to a notification toast component.",
-    estimatedTime: "2 Hours"
-  },
-  {
-    day: 26,
-    phase: 2,
-    title: "Error Boundaries & Fallback UI in React 19",
-    summary: "Prevent single component crashes from breaking your entire web application with Class/Function Error Boundaries.",
-    topics: ["ErrorBoundary mechanics", "static getDerivedStateFromError", "Resetting error boundaries"],
-    keyConcept: "Error Boundaries catch JavaScript errors anywhere in child component trees, log errors, and display fallback UI.",
-    codeSnippet: `export class ErrorBoundary extends React.Component {
-  state = { hasError: false };
-
-  static getDerivedStateFromError() { return { hasError: true }; }
-
-  render() {
-    if (this.state.hasError) {
-      return <div>Something went wrong. <button onClick={() => this.setState({ hasError: false })}>Reset</button></div>;
-    }
-    return this.props.children;
-  }
-}`,
-    practiceTask: "Wrap data-fetching components in custom Error Boundaries with recovery actions.",
-    estimatedTime: "1.5 Hours"
-  },
-  {
-    day: 27,
-    phase: 2,
-    title: "Portals & Modal Dialog Architecture",
-    summary: "Render UI overlays (modals, tooltips, popovers) outside the parent DOM hierarchy using `createPortal` with keyboard accessibility.",
-    topics: ["ReactDOM.createPortal", "Focus trapping", "Escape key listener", "Scroll locking"],
-    keyConcept: "Portals allow rendering child DOM nodes into a different DOM subtree while preserving React event bubbling.",
-    codeSnippet: `import { createPortal } from 'react-dom';
-
-function Modal({ isOpen, onClose, children }) {
-  if (!isOpen) return null;
-  return createPortal(
-    <div className="modal-overlay" onClick={onClose}>
-      <div className="modal-content" onClick={e => e.stopPropagation()}>{children}</div>
-    </div>,
-    document.body
-  );
-}`,
-    practiceTask: "Build an accessible Modal Overlay component with Escape key listener and body scroll-lock.",
-    estimatedTime: "2 Hours"
+    practiceTask: "Build a compound `<Tabs>` component with polymorphic `<Button>` triggers.",
+    estimatedTime: "2.5 Hours"
   },
   {
     day: 28,
